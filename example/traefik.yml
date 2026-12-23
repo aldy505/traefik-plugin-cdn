@@ -1,0 +1,17 @@
+entryPoints:
+  web:
+    address: ":80"
+    # Gcore and Bunny only send X-Real-IP/X-Forwarded-For, which Traefik removes
+    # before middlewares run unless forwarded headers are trusted. Use insecure
+    # mode and let the plugin perform the CDN peer check itself.
+    forwardedHeaders:
+      insecure: true
+
+providers:
+  file:
+    filename: /etc/traefik/dynamic.yml
+
+experimental:
+  localPlugins:
+    cdnRealIP:
+      moduleName: github.com/aldy505/traefik-plugin-cdn

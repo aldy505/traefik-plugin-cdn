@@ -1,0 +1,14 @@
+displayName: CDN Real IP
+type: middleware
+import: github.com/aldy505/traefik-plugin-cdn
+basePkg: cdnrealip
+summary: 'Rewrite X-Real-IP and X-Forwarded-For with the visitor IP when the request comes from Cloudflare, Fastly, Gcore or Bunny.'
+
+testData:
+  vendors:
+    - cloudflare
+    - fastly
+    - gcore
+    - bunny
+  refreshInterval: 12h
+  forwardedForMode: replace

@@ -1,0 +1,36 @@
+http:
+  routers:
+    whoami:
+      rule: Host(`whoami.localhost`)
+      entryPoints:
+        - web
+      middlewares:
+        - cdn-real-ip
+      service: whoami
+
+  middlewares:
+    cdn-real-ip:
+      plugin:
+        cdnRealIP:
+          vendors:
+            - cloudflare
+            - fastly
+            - gcore
+            - bunny
+          refreshInterval: 12h
+          cacheDir: /tmp/traefik-cdn-realip
+          forwardedForMode: replace
+          # To exercise the rewrite locally, trust the Docker bridge network and
+          # send a vendor header that maps to one of your own CDN vendors:
+          # extraVendors:
+          #   - name: local-test
+          #     cidrs:
+          #       - 172.16.0.0/12
+          #     clientIPHeaders:
+          #       - CF-Connecting-IP
+
+  services:
+    whoami:
+      loadBalancer:
+        servers:
+          - url: http://whoami:80

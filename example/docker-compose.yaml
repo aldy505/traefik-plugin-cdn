@@ -1,0 +1,14 @@
+services:
+  traefik:
+    image: traefik:v3.5
+    command:
+      - --configFile=/etc/traefik/traefik.yml
+    ports:
+      - "8080:80"
+    volumes:
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - ..:/plugins-local/src/github.com/aldy505/traefik-plugin-cdn:ro
+
+  whoami:
+    image: traefik/whoami:v1.10
